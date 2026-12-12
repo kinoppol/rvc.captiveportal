@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RVC : วิทยาลัยอาชีวศึกษาร้อยเอ็ด</title>
+  <link rel="shortcut icon" type="image/x-icon" href="captiveportal-favicon.ico">
+  <link rel="stylesheet" href="captiveportal-bootstrap.min.css">
+  <link rel="stylesheet" href="captiveportal-style.css">
+</head>
+<body>
+
+  <div id="overlay" class="loading-overlay" role="status" hidden>
+    <div class="loading-box">
+      <h1>โปรดรอสักครู่<br>ระบบกำลังตรวจสอบข้อมูลของท่าน</h1>
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+
+  <main class="portal">
+
+    <div class="dialog dialog-effect-in">
+      <div class="dialog-front">
+        <div class="dialog-content">
+          <img src="captiveportal-banner.png" class="avatar" alt="วิทยาลัยอาชีวศึกษาร้อยเอ็ด">
+
+          <!-- pfSense ใช้ชื่อฟิลด์ auth_user, auth_pass, redirurl, zone และ accept ห้ามเปลี่ยน -->
+          <form id="auth_form" action="$PORTAL_ACTION$" method="post" autocomplete="off">
+            <div class="page-container">
+              <img src="captiveportal-user.png" class="user" alt="">
+              <img src="captiveportal-lock.png" class="lock" alt="">
+              <input id="auth_user" name="auth_user" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้ (Username)" aria-label="ชื่อผู้ใช้ (Username)">
+              <input id="auth_pass" name="auth_pass" type="password" required autocomplete="off" placeholder="รหัสผ่าน (Password)" aria-label="รหัสผ่าน (Password)">
+            </div>
+            <input name="redirurl" type="hidden" value="$PORTAL_REDIRURL$">
+            <input name="zone" type="hidden" value="$PORTAL_ZONE$">
+            <input name="accept" type="submit" class="btn btn-lg btn-success" value="ลงชื่อเข้าใช้อินเทอร์เน็ต">
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog dialog-effect-in">
+      <div class="dialog-front">
+        <div class="dialog-content portal-info">
+          <p>
+            <strong>นักเรียน นักศึกษา</strong><br>
+            <span class="glyphicon glyphicon-user"></span> Username คือ <span class="hint">รหัสประจำตัวนักศึกษา</span><br>
+            <span class="glyphicon glyphicon-lock"></span> Password คือ <span class="hint">เลขประจำตัวประชาชน 13 หลัก</span>
+          </p>
+          <p>
+            <strong>ผู้บริหาร ครู บุคลากร</strong><br>
+            Username และ Password <span class="hint">ใช้เหมือนกับระบบ RMS</span><br>
+            แก้ไข User/Password ใน <a href="https://rms.rvc.ac.th" target="_blank" rel="noopener" class="hint"><span class="glyphicon glyphicon-info-sign"></span> ระบบ RMS</a>
+          </p>
+          <a href="captiveportal-terms_of_use.pdf" class="btn btn-lg btn-danger btn-block" target="_blank" rel="noopener">ข้อตกลงการใช้งาน (Terms of Use)</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('auth_form');
+      var overlay = document.getElementById('overlay');
+
+      document.getElementById('auth_user').focus();
+
+      form.addEventListener('submit', function (event) {
+        // กันการกดส่งซ้ำระหว่างรอผล
+        if (!overlay.hidden) {
+          event.preventDefault();
+          return;
+        }
+        overlay.hidden = false;
+      });
+
+      // เมื่อกดย้อนกลับมาหน้านี้ เบราว์เซอร์อาจคืนหน้าเดิมที่ยังแสดงกล่องรออยู่
+      window.addEventListener('pageshow', function () {
+        overlay.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

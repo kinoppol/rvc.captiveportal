@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RVC : วิทยาลัยอาชีวศึกษาร้อยเอ็ด</title>
+  <link rel="shortcut icon" type="image/x-icon" href="captiveportal-favicon.ico">
+  <link rel="stylesheet" href="captiveportal-bootstrap.min.css">
+  <link rel="stylesheet" href="captiveportal-style.css">
+</head>
+<body>
+
+  <main class="portal">
+
+    <div class="dialog dialog-effect-in">
+      <div class="dialog-front">
+        <div class="dialog-content">
+          <img src="captiveportal-banner.png" class="avatar" alt="วิทยาลัยอาชีวศึกษาร้อยเอ็ด">
+
+          <h1 class="status status-error"><span class="glyphicon glyphicon-remove-sign"></span> เข้าสู่ระบบไม่สำเร็จ</h1>
+          <p class="status-text">โปรดตรวจสอบชื่อผู้ใช้และรหัสผ่านของท่าน แล้วลองใหม่อีกครั้ง</p>
+          <!-- pfSense แทนค่าด้วยเหตุผลที่ปฏิเสธ ถ้าไม่มีข้อความ CSS จะซ่อนกล่องนี้ -->
+          <p class="status-detail">$PORTAL_MESSAGE$</p>
+
+          <button type="button" onclick="history.back()" class="btn btn-lg btn-warning btn-block">กลับเข้าสู่หน้าล็อกอิน</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
