@@ -33,6 +33,10 @@
               <input id="auth_user" name="auth_user" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้ (Username)" aria-label="ชื่อผู้ใช้ (Username)">
               <input id="auth_pass" name="auth_pass" type="password" required autocomplete="off" placeholder="รหัสผ่าน (Password)" aria-label="รหัสผ่าน (Password)">
             </div>
+            <!-- แสดงเฉพาะบนมือถือ ไม่มี name จึงไม่ถูกส่งไป pfSense -->
+            <label id="remember_row" class="remember" hidden>
+              <input id="remember" type="checkbox"> จำชื่อผู้ใช้ในเครื่องนี้
+            </label>
             <input name="redirurl" type="hidden" value="$PORTAL_REDIRURL$">
             <input name="zone" type="hidden" value="$PORTAL_ZONE$">
             <input name="accept" type="submit" class="btn btn-lg btn-success" value="ลงชื่อเข้าใช้อินเทอร์เน็ต">
@@ -66,13 +70,54 @@
       var form = document.getElementById('auth_form');
       var overlay = document.getElementById('overlay');
 
-      document.getElementById('auth_user').focus();
+      var user = document.getElementById('auth_user');
+      var pass = document.getElementById('auth_pass');
+      var remember = document.getElementById('remember');
+      var STORE_KEY = 'rvc_portal_user';
+
+      // iPad รุ่นใหม่แจ้งตัวเองเป็น Mac จึงต้องดูจอสัมผัสด้วย
+      var ua = navigator.userAgent;
+      var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+      // localStorage อาจถูกปิดในหน้าต่างล็อกอินของระบบ จึงต้องไม่ให้ล้มการล็อกอิน
+      function loadUser() {
+        try { return localStorage.getItem(STORE_KEY) || ''; } catch (e) { return ''; }
+      }
+      function saveUser(name) {
+        try {
+          if (name) { localStorage.setItem(STORE_KEY, name); }
+          else { localStorage.removeItem(STORE_KEY); }
+        } catch (e) { /* จำไม่ได้ก็ล็อกอินต่อได้ */ }
+      }
+
+      // จำเฉพาะชื่อผู้ใช้ ห้ามเก็บรหัสผ่าน ให้ตัวจัดการรหัสผ่านของเครื่องทำแทน
+      if (isMobile) {
+        form.setAttribute('autocomplete', 'on');
+        user.setAttribute('autocomplete', 'username');
+        pass.setAttribute('autocomplete', 'current-password');
+        document.getElementById('remember_row').hidden = false;
+
+        var saved = loadUser();
+        if (saved) {
+          user.value = saved;
+          remember.checked = true;
+        }
+        remember.addEventListener('change', function () {
+          if (!remember.checked) { saveUser(''); }
+        });
+      }
+
+      (user.value ? pass : user).focus();
 
       form.addEventListener('submit', function (event) {
         // กันการกดส่งซ้ำระหว่างรอผล
         if (!overlay.hidden) {
           event.preventDefault();
           return;
+        }
+        if (isMobile) {
+          saveUser(remember.checked ? user.value.trim() : '');
         }
         overlay.hidden = false;
       });

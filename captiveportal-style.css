@@ -1457,6 +1457,23 @@ figure {
 }
 .portal .dialog-content { padding-bottom: 20px; }
 .portal input[type="submit"] { margin-bottom: -19px; }
+.remember {
+  display: block;
+  margin: -8px 0 4px;
+  padding: 6px 0;
+  font-size: 16px;
+  font-weight: normal;
+  cursor: pointer;
+}
+.remember[hidden] { display: none; }
+.remember input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0 6px 0 0;
+  box-shadow: none;
+  transform: none;
+  vertical-align: middle;
+}
 .portal-info { font-size: 16px; }
 .portal-info .hint { color: #0000c8; }
 .portal a.btn { white-space: normal; }

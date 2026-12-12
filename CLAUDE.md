@@ -14,7 +14,7 @@ Preview through XAMPP at `http://localhost/rvc.captiveportal/portal.htm` (also `
 
 Each page is uploaded separately in the captive portal zone settings, and pfSense processes it when serving it:
 
-- `portal.htm` (login): uses `$PORTAL_ACTION$`, `$PORTAL_REDIRURL$` and `$PORTAL_ZONE$`. pfSense expects the field names `auth_user`, `auth_pass`, `redirurl`, `zone`, and the submit button named `accept`; don't rename them. On submit, a small inline script shows a loading overlay while the form posts normally; it blocks double submits and hides the overlay again on `pageshow` (back button).
+- `portal.htm` (login): uses `$PORTAL_ACTION$`, `$PORTAL_REDIRURL$` and `$PORTAL_ZONE$`. pfSense expects the field names `auth_user`, `auth_pass`, `redirurl`, `zone`, and the submit button named `accept`; don't rename them. On submit, a small inline script shows a loading overlay while the form posts normally; it blocks double submits and hides the overlay again on `pageshow` (back button). On phones and tablets only, it also enables password-manager autofill and shows a "remember username" checkbox, which stores the username alone in `localStorage` (`rvc_portal_user`). Never store the password there: for students it is their national ID number.
 - `error.htm` (failed login): shows a general Thai message, the rejection reason from `$PORTAL_MESSAGE$` (hidden by CSS when empty) and a `history.back()` button.
 - `logout.htm` (shown after a successful login, with a disconnect button): uses PHP short echo tags rather than `$PORTAL_*$` placeholders: `$redirurl` (escaped with `htmlspecialchars`), `<?=$logouturl;?>`, `<?=$sessionid;?>`, `<?=$cpzone;?>`. The form must post `logout_id`, `zone` and `logout`.
 
