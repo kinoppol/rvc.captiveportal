@@ -11,7 +11,7 @@
 <body>
 
   <div id="overlay" class="loading-overlay" role="status" hidden>
-    <div class="loading-box">
+    <div class="glass loading-box">
       <h1>โปรดรอสักครู่</h1>
       <p>ระบบกำลังตรวจสอบข้อมูลของท่าน</p>
       <div class="loading-bar"></div>
@@ -20,7 +20,7 @@
 
   <main class="portal">
 
-    <section class="panel">
+    <section class="glass panel">
       <img src="captiveportal-banner.png" class="banner" width="779" height="160" alt="วิทยาลัยอาชีวศึกษาร้อยเอ็ด">
 
       <!-- pfSense ใช้ชื่อฟิลด์ auth_user, auth_pass, redirurl, zone และ accept ห้ามเปลี่ยน -->
@@ -47,7 +47,7 @@
       </form>
     </section>
 
-    <section class="panel panel-note">
+    <section class="glass panel panel-note">
       <h2>นักเรียน นักศึกษา</h2>
       <dl>
         <dt>Username</dt><dd>รหัสประจำตัวนักศึกษา</dd>
@@ -145,5 +145,6 @@
       });
     })();
   </script>
+  <script src="captiveportal-glass.js"></script>
 </body>
 </html>
