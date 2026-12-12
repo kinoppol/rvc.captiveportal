@@ -6,62 +6,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RVC : วิทยาลัยอาชีวศึกษาร้อยเอ็ด</title>
   <link rel="shortcut icon" type="image/x-icon" href="captiveportal-favicon.ico">
-  <link rel="stylesheet" href="captiveportal-bootstrap.min.css">
-  <link rel="stylesheet" href="captiveportal-rvc.css">
+  <link rel="stylesheet" href="captiveportal-rvc2.css">
 </head>
 <body>
 
   <div id="overlay" class="loading-overlay" role="status" hidden>
     <div class="loading-box">
-      <h1>โปรดรอสักครู่<br>ระบบกำลังตรวจสอบข้อมูลของท่าน</h1>
-      <div class="loading-spinner"></div>
+      <h1>โปรดรอสักครู่</h1>
+      <p>ระบบกำลังตรวจสอบข้อมูลของท่าน</p>
+      <div class="loading-bar"></div>
     </div>
   </div>
 
   <main class="portal">
 
-    <div class="dialog dialog-effect-in">
-      <div class="dialog-front">
-        <div class="dialog-content">
-          <img src="captiveportal-banner.png" class="avatar" alt="วิทยาลัยอาชีวศึกษาร้อยเอ็ด">
+    <section class="panel">
+      <img src="captiveportal-banner.png" class="banner" width="779" height="160" alt="วิทยาลัยอาชีวศึกษาร้อยเอ็ด">
 
-          <!-- pfSense ใช้ชื่อฟิลด์ auth_user, auth_pass, redirurl, zone และ accept ห้ามเปลี่ยน -->
-          <form id="auth_form" action="$PORTAL_ACTION$" method="post" autocomplete="off">
-            <div class="page-container">
-              <img src="captiveportal-user.png" class="user" alt="">
-              <img src="captiveportal-lock.png" class="lock" alt="">
-              <input id="auth_user" name="auth_user" type="text" required autofocus data-required="กรุณากรอกชื่อผู้ใช้" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้ (Username)" aria-label="ชื่อผู้ใช้ (Username)">
-              <input id="auth_pass" name="auth_pass" type="password" required data-required="กรุณากรอกรหัสผ่าน" autocomplete="off" placeholder="รหัสผ่าน (Password)" aria-label="รหัสผ่าน (Password)">
-            </div>
-            <!-- แสดงเฉพาะบนมือถือ ไม่มี name จึงไม่ถูกส่งไป pfSense -->
-            <label id="remember_row" class="remember" hidden>
-              <input id="remember" type="checkbox"> จำชื่อผู้ใช้ในเครื่องนี้
-            </label>
-            <input name="redirurl" type="hidden" value="$PORTAL_REDIRURL$">
-            <input name="zone" type="hidden" value="$PORTAL_ZONE$">
-            <input name="accept" type="submit" class="btn btn-lg btn-success" value="ลงชื่อเข้าใช้อินเทอร์เน็ต">
-          </form>
+      <!-- pfSense ใช้ชื่อฟิลด์ auth_user, auth_pass, redirurl, zone และ accept ห้ามเปลี่ยน -->
+      <form id="auth_form" action="$PORTAL_ACTION$" method="post" autocomplete="off">
+        <div class="fields">
+          <div class="field">
+            <input id="auth_user" name="auth_user" type="text" required autofocus data-required="กรุณากรอกชื่อผู้ใช้" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <label for="auth_user">ชื่อผู้ใช้ (Username)</label>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.6-4 3.6-6 8-6s7.4 2 8 6"/></svg>
+          </div>
+          <div class="field">
+            <input id="auth_pass" name="auth_pass" type="password" required data-required="กรุณากรอกรหัสผ่าน" autocomplete="off">
+            <label for="auth_pass">รหัสผ่าน (Password)</label>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5h14v10H5zM8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>
+          </div>
         </div>
-      </div>
-    </div>
+        <!-- แสดงเฉพาะบนมือถือ ไม่มี name จึงไม่ถูกส่งไป pfSense -->
+        <label id="remember_row" class="remember" hidden>
+          <input id="remember" type="checkbox"> จำชื่อผู้ใช้ในเครื่องนี้
+        </label>
+        <input name="redirurl" type="hidden" value="$PORTAL_REDIRURL$">
+        <input name="zone" type="hidden" value="$PORTAL_ZONE$">
+        <input name="accept" type="submit" class="button" value="ลงชื่อเข้าใช้อินเทอร์เน็ต">
+      </form>
+    </section>
 
-    <div class="dialog dialog-effect-in">
-      <div class="dialog-front">
-        <div class="dialog-content portal-info">
-          <p>
-            <strong>นักเรียน นักศึกษา</strong><br>
-            <span class="glyphicon glyphicon-user"></span> Username คือ <span class="hint">รหัสประจำตัวนักศึกษา</span><br>
-            <span class="glyphicon glyphicon-lock"></span> Password คือ <span class="hint">เลขประจำตัวประชาชน 13 หลัก</span>
-          </p>
-          <p>
-            <strong>ผู้บริหาร ครู บุคลากร</strong><br>
-            Username และ Password <span class="hint">ใช้เหมือนกับระบบ RMS</span><br>
-            แก้ไข User/Password ใน <a href="https://rms.rvc.ac.th" target="_blank" rel="noopener" class="hint"><span class="glyphicon glyphicon-info-sign"></span> ระบบ RMS</a>
-          </p>
-          <a href="captiveportal-terms_of_use.pdf" class="btn btn-lg btn-danger btn-block" target="_blank" rel="noopener">ข้อตกลงการใช้งาน (Terms of Use)</a>
-        </div>
-      </div>
-    </div>
+    <section class="panel panel-note">
+      <h2>นักเรียน นักศึกษา</h2>
+      <dl>
+        <dt>Username</dt><dd>รหัสประจำตัวนักศึกษา</dd>
+        <dt>Password</dt><dd>เลขประจำตัวประชาชน 13 หลัก</dd>
+      </dl>
+      <h2>ผู้บริหาร ครู บุคลากร</h2>
+      <p>
+        Username และ Password ใช้เหมือนกับระบบ RMS<br>
+        แก้ไข User/Password ใน <a href="https://rms.rvc.ac.th" target="_blank" rel="noopener">ระบบ RMS</a>
+      </p>
+      <a href="captiveportal-terms_of_use.pdf" class="terms" target="_blank" rel="noopener">
+        ข้อตกลงการใช้งาน (Terms of Use)
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </section>
 
   </main>
 

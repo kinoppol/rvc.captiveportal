@@ -1,0 +1,272 @@
+/* สไตล์ของหน้า portal.htm, error.htm และ logout.htm (ไม่ใช้ Bootstrap)
+   สีหลักมาจากตราและป้ายชื่อวิทยาลัย: เลือดหมูกับกรมท่า */
+
+@font-face {
+  font-family: 'Maledpan';
+  src: url('captiveportal-maledpan-regular-webfont.woff2') format('woff2');
+  font-weight: 300 700; /* มีน้ำหนักเดียว จึงแยกลำดับความสำคัญด้วยขนาดและสี */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --maroon: #7b1216;
+  --maroon-dark: #5c0b0f;
+  --navy: #12254a;
+  --ink: #1b2333;
+  --muted: #586072;
+  --line: #b9bfcb;
+  --green: #14602a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #1c3350;
+  color: var(--ink);
+  font: 17px/1.55 'Maledpan', 'Leelawadee UI', Thonburi, 'Noto Sans Thai', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* ใช้ชั้น fixed แยก เพราะ iOS ไม่รองรับ background-attachment: fixed */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: url('captiveportal-background_1.jpg') 50% 50% / cover no-repeat;
+}
+
+[hidden] { display: none !important; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2, dt { font-weight: normal; }
+svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; }
+
+/* ---------- กล่องข้อความ ---------- */
+.portal {
+  width: 440px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 12px 12px 24px;
+}
+@media (min-width: 600px) and (min-height: 720px) {
+  .portal { padding-top: 5vh; }
+}
+.panel {
+  padding: 20px 24px 24px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(6, 14, 30, .4), 0 12px 28px rgba(6, 14, 30, .28);
+}
+.panel + .panel { margin-top: 8px; }
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+/* ---------- แบบฟอร์ม: สองช่องอยู่ในกรอบเดียวกัน ---------- */
+.fields {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.field { position: relative; }
+.field + .field { border-top: 1px solid var(--line); }
+.field svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  margin-top: -11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.field label {
+  position: absolute;
+  top: 8px;
+  left: 49px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.field input {
+  display: block;
+  width: 100%;
+  height: 66px;
+  margin: 0;
+  padding: 27px 14px 4px 49px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px; /* ต้องไม่ต่ำกว่า 16px กัน iOS ซูมหน้าจอ */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: -1px;
+}
+.field input:focus ~ label,
+.field input:focus ~ svg { color: var(--navy); }
+.field input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #f3f5f9 inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 6px 0 -8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.remember input {
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0 0;
+  accent-color: var(--navy);
+}
+
+/* ---------- ปุ่ม ---------- */
+.button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 18px 0 0;
+  padding: 11px 16px;
+  border: 1px solid var(--maroon);
+  border-radius: 4px;
+  background: var(--maroon);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.button:hover { border-color: var(--maroon-dark); background: var(--maroon-dark); }
+.button:active { transform: translateY(1px); }
+.button:focus-visible,
+.remember input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* ---------- กล่องคำแนะนำสีกรมท่า ---------- */
+.panel-note {
+  padding-bottom: 0;
+  background: var(--navy);
+  color: #fff;
+}
+.panel-note h2 { color: #f6cf7d; font-size: 18px; line-height: 1.5; }
+.panel-note dl {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  margin: 2px 0 14px;
+  font-size: 16px;
+}
+.panel-note dt { color: #b8c4dc; }
+.panel-note p { margin-bottom: 14px; font-size: 16px; }
+.panel-note a { color: #fff; text-underline-offset: 4px; }
+.panel-note a:focus-visible { outline: 2px solid #f6cf7d; outline-offset: 2px; }
+.terms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin: 0 -24px;
+  padding: 8px 24px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 0 0 5px 5px;
+  font-size: 16px;
+  text-decoration: none;
+}
+.terms:hover { background: rgba(255, 255, 255, .08); }
+.panel-note .terms:focus-visible { outline-offset: -3px; }
+
+/* ---------- หน้าแจ้งผล ---------- */
+.status {
+  display: flex;
+  align-items: flex-start;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.status svg { margin: 2px 10px 0 0; }
+.status-ok { color: var(--green); }
+.status-error { color: var(--maroon); }
+.status-text { margin-top: 6px; text-wrap: pretty; }
+.status-detail {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #dcb4b5;
+  border-radius: 4px;
+  background: #fbf1f1;
+  color: var(--maroon);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.status-detail:empty { display: none; }
+.panel-note .status { color: #fff; font-size: 19px; }
+.panel-note .status-text { margin: 4px 0 0; color: #b8c4dc; }
+.panel-note form { padding-bottom: 24px; }
+.button-outline {
+  border-color: rgba(255, 255, 255, .65);
+  background: transparent;
+}
+.button-outline:hover { border-color: #fff; background: #fff; color: var(--navy); }
+.panel-note .button:focus-visible { outline-color: #f6cf7d; }
+
+/* ---------- ระหว่างรอผลตรวจสอบ ---------- */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background: rgba(8, 17, 35, .72);
+}
+.loading-box {
+  width: 320px;
+  max-width: 100%;
+  padding: 22px 24px 24px;
+  border-radius: 5px;
+  background: #fff;
+}
+.loading-box h1 { font-size: 20px; line-height: 1.4; }
+.loading-box p { color: var(--muted); font-size: 16px; }
+.loading-bar {
+  height: 4px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: #dfe3ea;
+}
+.loading-bar::after {
+  content: '';
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--maroon);
+  animation: loading-slide 1.3s ease-in-out infinite alternate;
+}
+@keyframes loading-slide { to { transform: translateX(186%); } }
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar::after { width: 100%; animation: none; }
+}
+
+@media (max-width: 359px) {
+  .panel { padding-left: 16px; padding-right: 16px; }
+  .terms { margin: 0 -16px; padding: 8px 16px; }
+}

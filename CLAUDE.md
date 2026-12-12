@@ -23,11 +23,11 @@ Each page is uploaded separately in the captive portal zone settings, and pfSens
 - Assets go in the zone's File Manager, which is flat and prefixes every filename with `captiveportal-`. Keep every asset in the repo root with that prefix and reference it by bare filename, including `url()` inside the CSS files.
 - The File Manager refuses to upload a file whose name already exists: delete the old one first, or upload under a new name and update the pages (which also avoids stale browser caches).
 - Clients have no internet access before login. Bundle everything locally; no CDN scripts, web fonts or external images.
-- pfSense caps the File Manager's total size at about 1 MB. The files the pages actually use total about 490 KB. These four are no longer referenced and need not be uploaded: `captiveportal-ajax-loader.gif`, `captiveportal-jquery-3.7.1.min.js`, `captiveportal-md5.js`, `captiveportal-username-password_change.pdf`.
+- pfSense caps the File Manager's total size at about 1 MB. The pages use only six assets, about 275 KB: `captiveportal-rvc2.css`, `captiveportal-background_1.jpg`, `captiveportal-banner.png`, `captiveportal-favicon.ico`, `captiveportal-maledpan-regular-webfont.woff2` and `captiveportal-terms_of_use.pdf`. The other `captiveportal-*` files in the repo are leftovers from earlier designs and need not be uploaded.
 
 ## Things to know when editing
 
 - There is no templating: the head, banner and card markup are duplicated in all three pages, so shared changes must be made in each.
-- `captiveportal-bootstrap.min.css` is Bootstrap 3 with its `url()` paths edited to the `captiveportal-` names. Replacing it with a stock copy breaks the glyphicons. Site styles are in `captiveportal-rvc.css`.
-- Much of `captiveportal-rvc.css` is unused template CSS; the rules written for these pages are in the "หน้าพอร์ทัล RVC" section at the end. The global `input` rule shifts inputs with a `transform`, so icon and button spacing depends on it.
-- The pages use plain JavaScript only; jQuery is not loaded.
+- All styles are in `captiveportal-rvc2.css`, written for these pages alone. Bootstrap, glyphicons and jQuery are not loaded; icons are inline SVG and scripts are plain JavaScript.
+- Design: the lake photo behind a white panel and a navy panel (`.panel`, `.panel-note`), with maroon and navy taken from the college banner. The Maledpan font has a single weight, so use size and colour for emphasis, not bold.
+- In the login form, each `label` and icon comes after its `input` so that the focus styles (`input:focus ~ label`) work. Keep inputs at 16px or larger, or iOS zooms in on focus.
