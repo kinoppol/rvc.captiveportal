@@ -30,8 +30,8 @@
             <div class="page-container">
               <img src="captiveportal-user.png" class="user" alt="">
               <img src="captiveportal-lock.png" class="lock" alt="">
-              <input id="auth_user" name="auth_user" type="text" required autofocus autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้ (Username)" aria-label="ชื่อผู้ใช้ (Username)">
-              <input id="auth_pass" name="auth_pass" type="password" required autocomplete="off" placeholder="รหัสผ่าน (Password)" aria-label="รหัสผ่าน (Password)">
+              <input id="auth_user" name="auth_user" type="text" required autofocus data-required="กรุณากรอกชื่อผู้ใช้" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้ (Username)" aria-label="ชื่อผู้ใช้ (Username)">
+              <input id="auth_pass" name="auth_pass" type="password" required data-required="กรุณากรอกรหัสผ่าน" autocomplete="off" placeholder="รหัสผ่าน (Password)" aria-label="รหัสผ่าน (Password)">
             </div>
             <!-- แสดงเฉพาะบนมือถือ ไม่มี name จึงไม่ถูกส่งไป pfSense -->
             <label id="remember_row" class="remember" hidden>
@@ -109,6 +109,21 @@
       }
 
       user.focus();
+
+      // ข้อความเตือนภาษาไทยแทนข้อความตามภาษาของเบราว์เซอร์
+      // ต้องล้างก่อนตรวจใหม่ทุกครั้ง มิฉะนั้นช่องจะถูกนับว่าผิดตลอดและส่งฟอร์มไม่ได้
+      [user, pass].forEach(function (field) {
+        field.addEventListener('invalid', function () {
+          if (field.validity.valueMissing) {
+            field.setCustomValidity(field.getAttribute('data-required'));
+          }
+        });
+        field.addEventListener('input', function () { field.setCustomValidity(''); });
+      });
+      form.querySelector('[type="submit"]').addEventListener('click', function () {
+        user.setCustomValidity('');
+        pass.setCustomValidity('');
+      });
 
       form.addEventListener('submit', function (event) {
         // กันการกดส่งซ้ำระหว่างรอผล
